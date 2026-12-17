@@ -45,11 +45,12 @@ router.put("/:id", verifyToken, async (req, res) => {
 })
 
 // dlete the order
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", verifyToken, async (req, res) => {
+  if (req.user.role !== "admin") {
+    return res.status(403).json({ message: "Only the admin can delete this order!" })
+  }
   const order = await Order.findByIdAndDelete(req.params.id)
-
-
-  res.json({message: "Order deleted successfully"})
+  res.json({ message: "Order deleted successfully" })
 })
 
 module.exports = router

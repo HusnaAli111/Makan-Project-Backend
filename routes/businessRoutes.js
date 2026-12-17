@@ -41,7 +41,7 @@ router.put("/:id", async (req, res) => {
 })
 
 // // delete the business
-router.delete("/:id", async (req, res) => {
+router.delete("/:id",isAdmin, async (req, res) => {
     const business = await Business.findByIdAndDelete(req.params.id)
 
     res.json({ message: "Business deleted successfully" })
