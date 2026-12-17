@@ -35,10 +35,11 @@ router.put("/:id",isApproved, async (req, res) => {
 })
 
 // delete the food item
-router.delete("/:id",isApproved, async (req, res) => {
-  const foodItem = await FoodItem.findByIdAndDelete(req.params.id)
-
-  res.json({message: "Food item deleted successfully" })
+router.delete("/:id", verifyToken, async (req, res) => {
+  if (req.user.role === "admin" || req.user.role === "seller") {
+    const foodItem = await FoodItem.findByIdAndDelete(req.params.id)
+    return res.json({ message: "Food item is deleted successfully" })
+  }
 })
 
 module.exports = router
