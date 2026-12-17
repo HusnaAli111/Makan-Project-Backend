@@ -1,20 +1,30 @@
 const express = require("express");
 const router = express.Router();
+const jwt = require("jsonwebtoken")
+const verifyToken = require('../middleware/verifyToken')
+const isAdmin = require("../middleware/verify-admin")
 
 const Business = require("../models/Business");
 
 // create the business
-router.post("/", async (req, res) => {
+router.post("/", verifyToken, async (req, res) => {
 
+    req.body.owner = req.user._id
     const business = await Business.create(req.body)
     res.status(201).json(business)
 })
-
 // read all the businesses
 router.get("/", async (req, res) => {
   
     const businesses = await Business.find()
     res.json(businesses)
+})
+// approve business - ADMIN ONLY
+router.put("/approve/:id", isAdmin, async (req, res) => {
+
+    const business = await Business.findByIdAndUpdate(req.params.id,{ isApproved: true })
+
+    res.json({message: "Business approved successfully",business})
 })
 
 // read only one business

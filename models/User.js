@@ -24,6 +24,10 @@ const userSchema = new mongoose.Schema(
       enum: ["customer", "seller", "admin"],
       required: true
     },
+    isApproved: {
+      type: Boolean,
+      default: false
+    },
     phone: {
       type: String
     }
