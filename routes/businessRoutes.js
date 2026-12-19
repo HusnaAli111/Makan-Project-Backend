@@ -13,6 +13,12 @@ router.post("/", verifyToken, async (req, res) => {
     const business = await Business.create(req.body)
     res.status(201).json(business)
 })
+// get the specif bussiness
+router.get("/my-business", verifyToken, async (req, res) => {
+    const business = await Business.findOne({ owner: req.user._id })
+
+    res.json(business)
+})
 // read all the businesses
 router.get("/", async (req, res) => {
   
