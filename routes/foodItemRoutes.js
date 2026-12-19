@@ -6,8 +6,7 @@ const Business = require("../models/Business")
 
 // createe the food item
 router.post("/", isApproved, async (req, res) => {
-
-  const foodItem = await FoodItem.create({...req.body,business: req.body.business})
+  const foodItem = await FoodItem.create({ ...req.body, business: req.business._id})
 
   res.status(201).json(foodItem)
 })
