@@ -18,6 +18,13 @@ router.get("/",isApproved, async (req, res) => {
   res.json(foodItems)
 })
 
+// get the food items belong to one business
+router.get("/business/:businessId", async (req, res) => {
+    const foodItems = await FoodItem.find({business: req.params.businessId,isAvailable: true}).populate("category", "name")
+
+    res.json(foodItems)
+})
+
 // read only one food item
 router.get("/:id",isApproved, async (req, res) => {
   const foodItem = await FoodItem.findById(req.params.id) .populate("business") .populate("category")
