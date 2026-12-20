@@ -17,7 +17,7 @@ router.get("/", verifyToken, async (req, res) => {
   } else if (req.user.role === "seller") {
     const business = await Business.findOne({ owner: req.user._id })
 
-    orders = await Order.find({ business: business._id })
+    orders = await Order.find({ business: business._id }).populate("customer", "name")
   } 
   res.json(orders)
 })
@@ -33,7 +33,6 @@ router.get("/:id", verifyToken, async (req, res) => {
 })
 
 // update the order
-// update order status
 router.put("/:id", verifyToken, async (req, res) => {
   if (req.user.role !== "seller") {
     return res.status(403).json({ message: "Only sellers can update the orders!"})
