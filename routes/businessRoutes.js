@@ -21,8 +21,8 @@ router.get("/my-business", verifyToken, async (req, res) => {
 })
 // read all the businesses
 router.get("/", async (req, res) => {
-  
-    const businesses = await Business.find()
+    const businesses = await Business.find({isApproved: true,isActive: true })
+
     res.json(businesses)
 })
 // approve business - ADMIN ONLY
