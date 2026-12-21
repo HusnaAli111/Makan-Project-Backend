@@ -4,10 +4,14 @@ const verifyToken = require("../middleware/verifyToken")
 const Business = require("../models/Business")
 
 // create the  order
-router.post("/", async (req, res) => {
-  const order = await Order.create(req.body)
-  res.status(201).json(order)
+router.post("/", verifyToken, async (req, res) => {
+
+    const order = await Order.create({...req.body,customer: req.user._id})
+    console.log("SAVED ORDER:", order)
+
+    res.status(201).json(order)
 })
+
 
 // read all orders belonging to the logged-in user
 router.get("/", verifyToken, async (req, res) => {

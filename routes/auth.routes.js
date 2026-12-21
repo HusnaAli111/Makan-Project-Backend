@@ -4,6 +4,8 @@ const router = require("express").Router();
 const bcrypt = require("bcrypt");
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
+const isAdmin = require("../middleware/verify-admin")
+
 
 // SIGN UP - CUSTOMER OR SELLER
 router.post("/sign-up", async (req, res) => {
@@ -108,5 +110,12 @@ router.post("/sign-in", async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+// get total registered users 
+router.get("/admin/count", isAdmin, async (req, res) => {
+  const totalUsers = await User.countDocuments()
+
+  res.json({ totalUsers })
+})
+
 
 module.exports = router;

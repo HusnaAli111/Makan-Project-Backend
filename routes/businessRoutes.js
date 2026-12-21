@@ -25,7 +25,12 @@ router.get("/", async (req, res) => {
 
     res.json(businesses)
 })
-// approve business - ADMIN ONLY
+// get all businesses - for admin
+router.get("/admin/all", isAdmin, async (req, res) => {
+    const businesses = await Business.find()
+    res.json(businesses)
+})
+// approve business - for admin 
 router.put("/approve/:id", isAdmin, async (req, res) => {
 
     const business = await Business.findByIdAndUpdate(req.params.id,{ isApproved: true })
