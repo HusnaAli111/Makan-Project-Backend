@@ -13,7 +13,7 @@ router.post("/", isApproved, async (req, res) => {
 
 // read all the food items
 router.get("/",isApproved, async (req, res) => {
-  const foodItems = await FoodItem.find().populate("business").populate("category")
+  const foodItems = await FoodItem.find({ business: req.business._id }).populate("business").populate("category")
 
   res.json(foodItems)
 })
